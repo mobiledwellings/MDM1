@@ -610,227 +610,6 @@ export function SignatureSolarCouponMain() {
         </div>
       </section>
 
-      {/* ─────────────── WHAT WE PAID ───────────────
-          Promoted out of FAQ answer #6, where the only first-party purchase
-          proof on the page was buried behind an accordion heading. A real
-          receipt is the one claim a coupon aggregator can't fabricate, and a
-          <table> is far more extractable than the sentence it used to be. */}
-      <section
-        style={{
-          ...sectionPad,
-          paddingTop: "2.5rem",
-          paddingBottom: "2.5rem",
-          backgroundColor: c.sectionBg,
-          borderBottom: `1px solid ${c.border}`,
-        }}
-      >
-        <div style={{ maxWidth: "42rem", marginLeft: "auto", marginRight: "auto" }}>
-          <h2
-            style={{
-              ...HEADING_RESET,
-              fontSize: "1.5rem",
-              fontWeight: 700,
-              color: c.text,
-              textAlign: "center",
-              marginTop: 0,
-              marginBottom: "0.75rem",
-            }}
-          >
-            What We Paid at Signature Solar
-          </h2>
-          <p
-            style={{
-              color: c.textMuted,
-              fontSize: "0.9375rem",
-              lineHeight: 1.7,
-              textAlign: "center",
-              marginTop: 0,
-              marginBottom: "1.5rem",
-            }}
-          >
-            We're customers, not just affiliates. On{" "}
-            <time dateTime={PURCHASE.iso} style={{ color: c.textBody }}>
-              {PURCHASE.date}
-            </time>{" "}
-            we ordered three EG4 server rack batteries and installed them in{" "}
-            <span style={{ color: c.textBody }}>{PURCHASE.rig}</span>, our 40-foot skoolie.
-            That bank still runs the build.
-          </p>
-          <table
-            style={{
-              width: "100%",
-              borderCollapse: "collapse",
-              fontSize: "0.875rem",
-              border: `1px solid ${c.border}`,
-            }}
-          >
-            <caption
-              style={{
-                captionSide: "bottom",
-                fontSize: "0.75rem",
-                color: c.textSubtle,
-                textAlign: "left",
-                paddingTop: "0.625rem",
-              }}
-            >
-              Our order at Signature Solar, {PURCHASE.date}. Prices as paid; current pricing
-              will differ.
-            </caption>
-            <thead>
-              <tr style={{ backgroundColor: c.altBg }}>
-                <th style={{ textAlign: "left", padding: "0.5rem 0.75rem", color: c.textMuted, fontWeight: 700, borderBottom: `1px solid ${c.border}` }}>Item</th>
-                <th style={{ textAlign: "right", padding: "0.5rem 0.75rem", color: c.textMuted, fontWeight: 700, borderBottom: `1px solid ${c.border}` }}>Qty</th>
-                <th style={{ textAlign: "right", padding: "0.5rem 0.75rem", color: c.textMuted, fontWeight: 700, borderBottom: `1px solid ${c.border}` }}>Unit</th>
-                <th style={{ textAlign: "right", padding: "0.5rem 0.75rem", color: c.textMuted, fontWeight: 700, borderBottom: `1px solid ${c.border}` }}>Total</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td style={{ padding: "0.5rem 0.75rem", color: c.textBody, borderBottom: `1px solid ${c.border}` }}>{PURCHASE.item}</td>
-                <td style={{ padding: "0.5rem 0.75rem", color: c.textBody, textAlign: "right", borderBottom: `1px solid ${c.border}` }}>{PURCHASE.qty}</td>
-                <td style={{ padding: "0.5rem 0.75rem", color: c.textBody, textAlign: "right", borderBottom: `1px solid ${c.border}` }}>{PURCHASE.unitPrice}</td>
-                <td style={{ padding: "0.5rem 0.75rem", color: c.textBody, textAlign: "right", borderBottom: `1px solid ${c.border}` }}>{PURCHASE.total}</td>
-              </tr>
-              <tr style={{ backgroundColor: c.altBg }}>
-                <td colSpan={3} style={{ padding: "0.5rem 0.75rem", color: c.text, fontWeight: 700 }}>Order total</td>
-                <td style={{ padding: "0.5rem 0.75rem", color: c.text, fontWeight: 700, textAlign: "right" }}>{PURCHASE.total}</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </section>
-
-      {/* ─────────────── SALE CALENDAR ───────────────
-          Answers "when should I buy", a query this page didn't address at all.
-          It's also the honest answer: during an event, product discounts
-          usually beat a flat $50. Saying so costs nothing, since the code
-          stacks on sale pricing — and it's the difference between a page worth
-          citing and one worth scraping. */}
-      <section
-        style={{
-          ...sectionPad,
-          paddingTop: "2.5rem",
-          paddingBottom: "2.5rem",
-          backgroundColor: c.altBg,
-          borderBottom: `1px solid ${c.border}`,
-        }}
-      >
-        <div style={{ maxWidth: "42rem", marginLeft: "auto", marginRight: "auto" }}>
-          <h2
-            style={{
-              ...HEADING_RESET,
-              fontSize: "1.5rem",
-              fontWeight: 700,
-              color: c.text,
-              textAlign: "center",
-              marginTop: 0,
-              marginBottom: "0.75rem",
-            }}
-          >
-            Signature Solar Sale Calendar: When to Buy
-          </h2>
-          <p
-            style={{
-              color: c.textMuted,
-              fontSize: "0.9375rem",
-              lineHeight: 1.7,
-              textAlign: "center",
-              marginTop: 0,
-              marginBottom: "1.5rem",
-            }}
-          >
-            If your build isn't urgent, timing it around a sale is the biggest lever you have.
-            These are the windows we watch.
-          </p>
-          {/* Dated Black Friday note. Shown through Cyber Monday only; see bfIsUpcoming(). */}
-          {bfIsUpcoming() && (
-            <p
-              style={{
-                color: c.textBody,
-                fontSize: "0.9375rem",
-                lineHeight: 1.7,
-                border: `1px solid ${c.border}`,
-                borderRadius: "0.5rem",
-                padding: "0.875rem 1rem",
-                marginTop: 0,
-                marginBottom: "1.5rem",
-              }}
-            >
-              <strong style={{ color: c.text }}>Black Friday {BLACK_FRIDAY.year}:</strong>{" "}
-              {bfCouponPageNote()}{" "}
-              <a href={BF_PATH} style={{ color: c.text, textDecoration: "underline" }}>
-                How to stack it
-              </a>
-            </p>
-          )}
-          <table
-            style={{
-              width: "100%",
-              borderCollapse: "collapse",
-              fontSize: "0.875rem",
-              border: `1px solid ${c.border}`,
-              backgroundColor: c.sectionBg,
-            }}
-          >
-            <caption
-              style={{
-                captionSide: "bottom",
-                fontSize: "0.75rem",
-                color: c.textSubtle,
-                textAlign: "left",
-                paddingTop: "0.625rem",
-              }}
-            >
-              Sale windows we've seen Signature Solar run. Dates shift year to year; the
-              pattern holds.
-            </caption>
-            <thead>
-              <tr style={{ backgroundColor: c.altBg }}>
-                <th style={{ textAlign: "left", padding: "0.5rem 0.75rem", color: c.textMuted, fontWeight: 700, borderBottom: `1px solid ${c.border}` }}>When</th>
-                <th style={{ textAlign: "left", padding: "0.5rem 0.75rem", color: c.textMuted, fontWeight: 700, borderBottom: `1px solid ${c.border}` }}>Sale</th>
-                <th style={{ textAlign: "left", padding: "0.5rem 0.75rem", color: c.textMuted, fontWeight: 700, borderBottom: `1px solid ${c.border}` }}>What we watch for</th>
-              </tr>
-            </thead>
-            <tbody>
-              {SALE_CALENDAR.map((row) => (
-                <tr key={row.event}>
-                  <td style={{ padding: "0.5rem 0.75rem", color: c.textBody, whiteSpace: "nowrap", borderBottom: `1px solid ${c.border}`, verticalAlign: "top" }}>
-                    {row.when}
-                  </td>
-                  <td style={{ padding: "0.5rem 0.75rem", color: c.text, fontWeight: row.strong ? 700 : 400, borderBottom: `1px solid ${c.border}`, verticalAlign: "top" }}>
-                    {row.event}
-                  </td>
-                  <td style={{ padding: "0.5rem 0.75rem", color: c.textBody, lineHeight: 1.6, borderBottom: `1px solid ${c.border}` }}>
-                    {row.note}
-                    {row.event === "Black Friday" && (
-                      <>
-                        {" "}
-                        <a href={BF_PATH} style={{ color: c.text, textDecoration: "underline" }}>
-                          Black Friday guide
-                        </a>
-                      </>
-                    )}
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-          <p
-            style={{
-              color: c.textMuted,
-              fontSize: "0.875rem",
-              lineHeight: 1.7,
-              marginTop: "1.25rem",
-              marginBottom: 0,
-            }}
-          >
-            During an event, the price cut on the gear itself usually beats a flat $50, so if
-            you can wait, wait. {COUPON_CODE} stacks on top of sale pricing, so the best case
-            is buying during a sale and entering the code as well.
-          </p>
-        </div>
-      </section>
-
       {/* ─────────────── GEAR WE'VE SEEN IN BUILDS ─────────────── */}
       <section
         style={{
@@ -1064,6 +843,227 @@ export function SignatureSolarCouponMain() {
             ))}
           </div>
 
+        </div>
+      </section>
+
+      {/* ─────────────── WHAT WE PAID ───────────────
+          Promoted out of FAQ answer #6, where the only first-party purchase
+          proof on the page was buried behind an accordion heading. A real
+          receipt is the one claim a coupon aggregator can't fabricate, and a
+          <table> is far more extractable than the sentence it used to be. */}
+      <section
+        style={{
+          ...sectionPad,
+          paddingTop: "2.5rem",
+          paddingBottom: "2.5rem",
+          backgroundColor: c.altBg,
+          borderBottom: `1px solid ${c.border}`,
+        }}
+      >
+        <div style={{ maxWidth: "42rem", marginLeft: "auto", marginRight: "auto" }}>
+          <h2
+            style={{
+              ...HEADING_RESET,
+              fontSize: "1.5rem",
+              fontWeight: 700,
+              color: c.text,
+              textAlign: "center",
+              marginTop: 0,
+              marginBottom: "0.75rem",
+            }}
+          >
+            What We Paid at Signature Solar
+          </h2>
+          <p
+            style={{
+              color: c.textMuted,
+              fontSize: "0.9375rem",
+              lineHeight: 1.7,
+              textAlign: "center",
+              marginTop: 0,
+              marginBottom: "1.5rem",
+            }}
+          >
+            We're customers, not just affiliates. On{" "}
+            <time dateTime={PURCHASE.iso} style={{ color: c.textBody }}>
+              {PURCHASE.date}
+            </time>{" "}
+            we ordered three EG4 server rack batteries and installed them in{" "}
+            <span style={{ color: c.textBody }}>{PURCHASE.rig}</span>, our 40-foot skoolie.
+            That bank still runs the build.
+          </p>
+          <table
+            style={{
+              width: "100%",
+              borderCollapse: "collapse",
+              fontSize: "0.875rem",
+              border: `1px solid ${c.border}`,
+            }}
+          >
+            <caption
+              style={{
+                captionSide: "bottom",
+                fontSize: "0.75rem",
+                color: c.textSubtle,
+                textAlign: "left",
+                paddingTop: "0.625rem",
+              }}
+            >
+              Our order at Signature Solar, {PURCHASE.date}. Prices as paid; current pricing
+              will differ.
+            </caption>
+            <thead>
+              <tr style={{ backgroundColor: c.altBg }}>
+                <th style={{ textAlign: "left", padding: "0.5rem 0.75rem", color: c.textMuted, fontWeight: 700, borderBottom: `1px solid ${c.border}` }}>Item</th>
+                <th style={{ textAlign: "right", padding: "0.5rem 0.75rem", color: c.textMuted, fontWeight: 700, borderBottom: `1px solid ${c.border}` }}>Qty</th>
+                <th style={{ textAlign: "right", padding: "0.5rem 0.75rem", color: c.textMuted, fontWeight: 700, borderBottom: `1px solid ${c.border}` }}>Unit</th>
+                <th style={{ textAlign: "right", padding: "0.5rem 0.75rem", color: c.textMuted, fontWeight: 700, borderBottom: `1px solid ${c.border}` }}>Total</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td style={{ padding: "0.5rem 0.75rem", color: c.textBody, borderBottom: `1px solid ${c.border}` }}>{PURCHASE.item}</td>
+                <td style={{ padding: "0.5rem 0.75rem", color: c.textBody, textAlign: "right", borderBottom: `1px solid ${c.border}` }}>{PURCHASE.qty}</td>
+                <td style={{ padding: "0.5rem 0.75rem", color: c.textBody, textAlign: "right", borderBottom: `1px solid ${c.border}` }}>{PURCHASE.unitPrice}</td>
+                <td style={{ padding: "0.5rem 0.75rem", color: c.textBody, textAlign: "right", borderBottom: `1px solid ${c.border}` }}>{PURCHASE.total}</td>
+              </tr>
+              <tr style={{ backgroundColor: c.altBg }}>
+                <td colSpan={3} style={{ padding: "0.5rem 0.75rem", color: c.text, fontWeight: 700 }}>Order total</td>
+                <td style={{ padding: "0.5rem 0.75rem", color: c.text, fontWeight: 700, textAlign: "right" }}>{PURCHASE.total}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      {/* ─────────────── SALE CALENDAR ───────────────
+          Answers "when should I buy", a query this page didn't address at all.
+          It's also the honest answer: during an event, product discounts
+          usually beat a flat $50. Saying so costs nothing, since the code
+          stacks on sale pricing — and it's the difference between a page worth
+          citing and one worth scraping. */}
+      <section
+        style={{
+          ...sectionPad,
+          paddingTop: "2.5rem",
+          paddingBottom: "2.5rem",
+          backgroundColor: c.sectionBg,
+          borderBottom: `1px solid ${c.border}`,
+        }}
+      >
+        <div style={{ maxWidth: "42rem", marginLeft: "auto", marginRight: "auto" }}>
+          <h2
+            style={{
+              ...HEADING_RESET,
+              fontSize: "1.5rem",
+              fontWeight: 700,
+              color: c.text,
+              textAlign: "center",
+              marginTop: 0,
+              marginBottom: "0.75rem",
+            }}
+          >
+            Signature Solar Sale Calendar: When to Buy
+          </h2>
+          <p
+            style={{
+              color: c.textMuted,
+              fontSize: "0.9375rem",
+              lineHeight: 1.7,
+              textAlign: "center",
+              marginTop: 0,
+              marginBottom: "1.5rem",
+            }}
+          >
+            If your build isn't urgent, timing it around a sale is the biggest lever you have.
+            These are the windows we watch.
+          </p>
+          {/* Dated Black Friday note. Shown through Cyber Monday only; see bfIsUpcoming(). */}
+          {bfIsUpcoming() && (
+            <p
+              style={{
+                color: c.textBody,
+                fontSize: "0.9375rem",
+                lineHeight: 1.7,
+                border: `1px solid ${c.border}`,
+                borderRadius: "0.5rem",
+                padding: "0.875rem 1rem",
+                marginTop: 0,
+                marginBottom: "1.5rem",
+              }}
+            >
+              <strong style={{ color: c.text }}>Black Friday {BLACK_FRIDAY.year}:</strong>{" "}
+              {bfCouponPageNote()}{" "}
+              <a href={BF_PATH} style={{ color: c.text, textDecoration: "underline" }}>
+                How to stack it
+              </a>
+            </p>
+          )}
+          <table
+            style={{
+              width: "100%",
+              borderCollapse: "collapse",
+              fontSize: "0.875rem",
+              border: `1px solid ${c.border}`,
+              backgroundColor: c.sectionBg,
+            }}
+          >
+            <caption
+              style={{
+                captionSide: "bottom",
+                fontSize: "0.75rem",
+                color: c.textSubtle,
+                textAlign: "left",
+                paddingTop: "0.625rem",
+              }}
+            >
+              Sale windows we've seen Signature Solar run. Dates shift year to year; the
+              pattern holds.
+            </caption>
+            <thead>
+              <tr style={{ backgroundColor: c.altBg }}>
+                <th style={{ textAlign: "left", padding: "0.5rem 0.75rem", color: c.textMuted, fontWeight: 700, borderBottom: `1px solid ${c.border}` }}>When</th>
+                <th style={{ textAlign: "left", padding: "0.5rem 0.75rem", color: c.textMuted, fontWeight: 700, borderBottom: `1px solid ${c.border}` }}>Sale</th>
+                <th style={{ textAlign: "left", padding: "0.5rem 0.75rem", color: c.textMuted, fontWeight: 700, borderBottom: `1px solid ${c.border}` }}>What we watch for</th>
+              </tr>
+            </thead>
+            <tbody>
+              {SALE_CALENDAR.map((row) => (
+                <tr key={row.event}>
+                  <td style={{ padding: "0.5rem 0.75rem", color: c.textBody, whiteSpace: "nowrap", borderBottom: `1px solid ${c.border}`, verticalAlign: "top" }}>
+                    {row.when}
+                  </td>
+                  <td style={{ padding: "0.5rem 0.75rem", color: c.text, fontWeight: row.strong ? 700 : 400, borderBottom: `1px solid ${c.border}`, verticalAlign: "top" }}>
+                    {row.event}
+                  </td>
+                  <td style={{ padding: "0.5rem 0.75rem", color: c.textBody, lineHeight: 1.6, borderBottom: `1px solid ${c.border}` }}>
+                    {row.note}
+                    {row.event === "Black Friday" && (
+                      <>
+                        {" "}
+                        <a href={BF_PATH} style={{ color: c.text, textDecoration: "underline" }}>
+                          Black Friday guide
+                        </a>
+                      </>
+                    )}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <p
+            style={{
+              color: c.textMuted,
+              fontSize: "0.875rem",
+              lineHeight: 1.7,
+              marginTop: "1.25rem",
+              marginBottom: 0,
+            }}
+          >
+            During an event, the price cut on the gear itself usually beats a flat $50, so if
+            you can wait, wait. {COUPON_CODE} stacks on top of sale pricing, so the best case
+            is buying during a sale and entering the code as well.
+          </p>
         </div>
       </section>
 
