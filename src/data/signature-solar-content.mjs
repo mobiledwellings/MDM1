@@ -32,7 +32,7 @@ export const COUPON_CODE = "GET50MD";
  *
  * false since December 5, 2026: GET50MD expired and Signature Solar hasn't
  * issued a replacement yet. Every surface that shows the code reads this flag
- * (the coupon page, /deals, the Black Friday page, /partners, the story
+ * (the coupon page, /deals, /partners, the story
  * callouts, and the prerendered titles, descriptions and schema) and switches
  * to an honest "expired, new code coming" state instead of advertising a dead
  * code. The URLs all stay live, so their rankings are waiting when a code
@@ -279,7 +279,7 @@ const ACTIVE_FAQ_ITEMS = [
   },
   {
     question: `Does ${COUPON_CODE} work on Signature Solar's Black Friday sale?`,
-    answer: `Yes. ${COUPON_CODE} stacks on top of Black Friday sale prices for another $50 off. Signature Solar's Black Friday sale usually runs from the week before Black Friday through Cyber Monday. Our Signature Solar Black Friday page has this year's dates and how to stack the code.`,
+    answer: `Yes. ${COUPON_CODE} stacks on top of Black Friday sale prices for another $50 off. Signature Solar's Black Friday sale usually runs from the week before Black Friday through Cyber Monday.`,
   },
   {
     question: "Is Signature Solar legit?",

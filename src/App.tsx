@@ -1,4 +1,4 @@
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { HelmetProvider } from "react-helmet-async";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import { RigsProvider } from "./contexts/RigsContext";
@@ -13,7 +13,6 @@ import { RigDetailPage } from "./pages/RigDetailPage";
 import { LeadFinderPage } from "./pages/LeadFinderPage";
 import { DealsPage } from "./pages/DealsPage";
 import { SignatureSolarCouponPage } from "./pages/SignatureSolarCouponPage";
-import { BlackFridayPage } from "./pages/BlackFridayPage";
 import { WattCycleBlackFridayPage } from "./pages/WattCycleBlackFridayPage";
 import { PartnersPage } from "./pages/PartnersPage";
 import { PartnerPage } from "./pages/PartnerPage";
@@ -44,7 +43,7 @@ export default function App() {
                   <Route path="/partners/:slug" element={<PartnerPage />} />
                   <Route path="/leads" element={<LeadFinderPage />} />
                   <Route path="/signature-solar-coupon" element={<SignatureSolarCouponPage />} />
-                  <Route path="/signature-solar-black-friday" element={<BlackFridayPage />} />
+                  <Route path="/signature-solar-black-friday" element={<Navigate to="/signature-solar-coupon" replace />} />
                   <Route path="/wattcycle-black-friday" element={<WattCycleBlackFridayPage />} />
                   <Route path="/signature-solar-coupon-code" element={<SignatureSolarCouponPage />} />
                 </Routes>
