@@ -10,7 +10,7 @@
  * to **bold**, *italic* and [text](url).
  */
 
-import { COUPON_CODE } from "./signature-solar-content.mjs";
+import { storyCodeLine } from "./signature-solar-content.mjs";
 
 export const SITE_URL = "https://mobiledwellings.media";
 
@@ -450,7 +450,7 @@ export const STORIES = [
         "head": "A note on the power system",
         "paras": [
           "**Signature Solar** is our go-to for solar panels, lithium batteries, mini splits and inverters.",
-          `Our [curated list of the gear worth looking at](/deals) carries the current code, **${COUPON_CODE}**, for $50 off.`,
+          storyCodeLine("/deals"),
           "Some links in this article are affiliate links. If you buy through them, Mobile Dwellings may earn a commission at no extra cost to you."
         ]
       },
@@ -893,7 +893,7 @@ export const STORIES = [
         "head": "A note on the power system",
         "paras": [
           "**Signature Solar** is our go-to for solar panels, lithium batteries, mini splits and inverters.",
-          `Our [curated list of the gear worth looking at](/deals) carries the current code, **${COUPON_CODE}**, for $50 off.`,
+          storyCodeLine("/deals"),
           "Some links in this article are affiliate links. If you buy through them, Mobile Dwellings may earn a commission at no extra cost to you."
         ]
       },
@@ -1416,7 +1416,7 @@ export const STORIES = [
         "head": "A note on the power system",
         "paras": [
           "**Signature Solar** is our go-to for solar panels, lithium batteries, mini splits and inverters.",
-          `Our [curated list of the gear worth looking at](/deals) carries the current code, **${COUPON_CODE}**, for $50 off.`,
+          storyCodeLine("/deals"),
           "Some links in this article are affiliate links. If you buy through them, Mobile Dwellings may earn a commission at no extra cost to you."
         ]
       },
@@ -1878,7 +1878,7 @@ export const STORIES = [
         "head": "A note on the power system",
         "paras": [
           "**Signature Solar** is our go-to for solar panels, lithium batteries, mini splits and [Victron gear](/deals?filter=inverters).",
-          `Our [curated list of the gear worth looking at](/signature-solar-coupon) carries the current code, **${COUPON_CODE}**, for $50 off.`,
+          storyCodeLine("/signature-solar-coupon"),
           "Some links in this article are affiliate links. If you buy through them, Mobile Dwellings may earn a commission at no extra cost to you."
         ],
         "t": "quote"
@@ -2056,7 +2056,7 @@ export const STORIES = [
         "head": "A note on the power system",
         "paras": [
           "**Signature Solar** is our go-to for solar panels, lithium batteries, mini splits and [Victron gear](/deals?filter=inverters).",
-          `Our [curated list of the gear worth looking at](/signature-solar-coupon) carries the current code, **${COUPON_CODE}**, for $50 off.`,
+          storyCodeLine("/signature-solar-coupon"),
           "We earn a commission on sales through our links, at no extra cost to you."
         ],
         "t": "quote"

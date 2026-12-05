@@ -9,6 +9,13 @@
  */
 
 export const COUPON_CODE: string;
+export const CODE_ACTIVE: boolean;
+export const STATUS_UPDATED: string;
+export const STATUS_UPDATED_ISO: string;
+export function expiredNotice(): string;
+export function pageHeadline(lastVerifiedDate: string): string;
+export function pageTitle(lastVerifiedDate: string): string;
+export function storyCodeLine(href: string): string;
 export const PREVIOUS_CODE: string;
 export const CODE_CHANGED_ON: string;
 export const AFFILIATE_URL: string;

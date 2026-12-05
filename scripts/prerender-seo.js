@@ -152,9 +152,9 @@ const pages = [
   {
     route: '/partners',
     title: 'Our Partners: Brands We Trust | Mobile Dwellings',
-    description: 'The brands Mobile Dwellings partners with for skoolie, van, and overland builds: Signature Solar, onX Offroad, and WattCycle. Each offers an exclusive discount.',
+    description: 'The brands Mobile Dwellings partners with for skoolie, van, and overland builds: Signature Solar, onX Offroad, and WattCycle. Most offer an exclusive discount.',
     keywords: 'mobile dwellings partners, skoolie gear, van life brands, overland gear, signature solar, onx offroad, wattcycle, skoolie discount codes, off grid gear deals',
-    noscript: 'Mobile Dwellings partners: the brands we trust for skoolie, van, and overland builds, each with an exclusive discount code.',
+    noscript: 'Mobile Dwellings partners: the brands we trust for skoolie, van, and overland builds, most with an exclusive discount code.',
   },
   {
     route: '/partners/onx-offroad',
@@ -500,8 +500,7 @@ async function main() {
   // would on October 1.
   const verification = readCouponVerification();
   const monthLabel = content.verifiedMonthLabel(verification.lastVerifiedDate);
-  couponPage.title =
-    `Signature Solar Coupon Code ${monthLabel} – ${content.COUPON_CODE} Gets $50 Off | Mobile Dwellings`;
+  couponPage.title = `${content.pageTitle(verification.lastVerifiedDate)} | Mobile Dwellings`;
 
   // Description and noscript come from the same shared helper as the on-page
   // copy and the Article schema, so every surface says one thing.
@@ -529,8 +528,7 @@ async function main() {
   if (!bfPage) {
     throw new Error('No ' + bf.BF_PATH + ' entry in pages[] — cannot bake it.');
   }
-  bfPage.title =
-    `Signature Solar Black Friday ${bf.BLACK_FRIDAY.year} – ${bf.COUPON_CODE} Stacks on Sale Prices | Mobile Dwellings`;
+  bfPage.title = `${bf.bfTitle()} | Mobile Dwellings`;
   bfPage.description = bf.bfDescription();
   bfPage.noscript = bf.bfAnswer();
   bfPage.extraStructuredData = schemaScript(
@@ -568,9 +566,15 @@ async function main() {
   }
   dealsPage.extraStructuredData = schemaScript(dealsContent.buildDealsFaqSchema());
   dealsPage.bodyHtml = ssr.renderDealsCouponHero();
-  dealsPage.description =
-    `Signature Solar coupon code ${content.COUPON_CODE}: $50 off sitewide, verified ` +
-    `${verification.lastVerified}. Plus the gear we run in real skoolie and overland builds.`;
+  dealsPage.description = content.CODE_ACTIVE
+    ? `Signature Solar coupon code ${content.COUPON_CODE}: $50 off sitewide, verified ` +
+      `${verification.lastVerified}. Plus the gear we run in real skoolie and overland builds.`
+    : `Our Signature Solar code ${content.COUPON_CODE} has expired, and we'll post a new one here. ` +
+      `Until then, the gear we run in real skoolie and overland builds.`;
+  if (!content.CODE_ACTIVE) {
+    dealsPage.title =
+      `Signature Solar Coupon Code ${content.COUPON_CODE} Expired – Best Gear for Skoolies & Overland Rigs | Mobile Dwellings`;
+  }
   dealsPage.noscript = dealsPage.description;
   console.log(`   🧩 Rendered deals coupon block:   ${dealsPage.bodyHtml.length.toLocaleString()} bytes`);
 

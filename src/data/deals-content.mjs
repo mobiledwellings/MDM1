@@ -13,22 +13,26 @@
  * The coupon code is interpolated from the shared Signature Solar module rather
  * than hardcoded, so a code rotation can't leave stale answers stranded here.
  */
-import { COUPON_CODE, SITE_URL } from "./signature-solar-content.mjs";
+import { COUPON_CODE, CODE_ACTIVE, SITE_URL } from "./signature-solar-content.mjs";
 
 const DEALS_URL = `${SITE_URL}/deals`;
 
 export const DEALS_FAQ_ITEMS = [
   {
     question: "What is the Signature Solar coupon code?",
-    answer: `Use coupon code ${COUPON_CODE} at signaturesolar.com for an exclusive discount on EG4 inverters, lithium batteries, solar panels, and more. This Signature Solar promo code is provided through our partnership and works on most products sitewide.`,
+    answer: !CODE_ACTIVE
+      ? `Our Signature Solar code ${COUPON_CODE} has expired, and Signature Solar hasn't issued us a new one yet. We'll post it on this page as soon as we have it.`
+      : `Use coupon code ${COUPON_CODE} at signaturesolar.com for an exclusive discount on EG4 inverters, lithium batteries, solar panels, and more. This Signature Solar promo code is provided through our partnership and works on most products sitewide.`,
   },
   {
     question: "Does Signature Solar offer discount codes?",
-    answer: `Yes. Signature Solar partners with creators and builders in the skoolie and overland community. Mobile Dwellings has an exclusive Signature Solar coupon code: ${COUPON_CODE}. Enter it at checkout on signaturesolar.com to save.`,
+    answer: !CODE_ACTIVE
+      ? `Yes. Signature Solar issues discount codes to creators and builders in the skoolie and overland community, and rotates them. Ours, ${COUPON_CODE}, has expired. We'll post the next one here when we have it.`
+      : `Yes. Signature Solar partners with creators and builders in the skoolie and overland community. Mobile Dwellings has an exclusive Signature Solar coupon code: ${COUPON_CODE}. Enter it at checkout on signaturesolar.com to save.`,
   },
   {
     question: "What is the best inverter for a skoolie?",
-    answer: `For most skoolie builds, a 3000W pure sine wave inverter is ideal. The EG4 6000XP from Signature Solar is one of the most popular choices in the skoolie community. Use code ${COUPON_CODE} at signaturesolar.com to save.`,
+    answer: `For most skoolie builds, a 3000W pure sine wave inverter is ideal. The EG4 6000XP from Signature Solar is one of the most popular choices in the skoolie community.${CODE_ACTIVE ? ` Use code ${COUPON_CODE} at signaturesolar.com to save.` : ""}`,
   },
   {
     question: "What are the best lithium batteries for a bus conversion?",

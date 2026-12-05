@@ -27,6 +27,7 @@
  */
 import {
   COUPON_CODE,
+  CODE_ACTIVE,
   AFFILIATE_URL,
   SITE_URL,
   AUTHOR,
@@ -34,7 +35,7 @@ import {
 
 export const BF_PATH = "/signature-solar-black-friday";
 export const BF_URL = `${SITE_URL}${BF_PATH}`;
-export { COUPON_CODE, AFFILIATE_URL };
+export { COUPON_CODE, CODE_ACTIVE, AFFILIATE_URL };
 
 export const BLACK_FRIDAY = {
   year: 2026,
@@ -43,6 +44,9 @@ export const BLACK_FRIDAY = {
   blackFridayIso: "2026-11-27",
   cyberMonday: "November 30, 2026",
   cyberMondayIso: "2026-11-30",
+  /** Next year's date, shown once this year's Black Friday has passed. */
+  nextBlackFriday: "November 26, 2027",
+  nextBlackFridayIso: "2027-11-26",
   /**
    * Our expectation until Signature Solar announces: early deals the Friday a
    * week before Black Friday, running through Cyber Monday. Shown as
@@ -61,7 +65,7 @@ export const BLACK_FRIDAY = {
   deals: [],
   /** First published, and last time this page's content was updated. */
   published: "2026-11-11",
-  updated: "2026-11-11",
+  updated: "2026-12-05",
 };
 
 /**
@@ -82,6 +86,9 @@ export function bfCouponPageNote() {
 }
 
 export function bfHeadline() {
+  if (!CODE_ACTIVE) {
+    return `Signature Solar Black Friday ${BLACK_FRIDAY.year}: Our Code ${COUPON_CODE} Has Expired`;
+  }
   return `Signature Solar Black Friday ${BLACK_FRIDAY.year}: Stack ${COUPON_CODE} on Top of Sale Prices`;
 }
 
@@ -89,7 +96,17 @@ export function bfHeadline() {
  * The direct answer, written to be quotable by an AI Overview: what the sale
  * is, the one fact competitors get wrong (the code stacks), and the date.
  */
+/** The page <title>, without the site suffix. */
+export function bfTitle() {
+  return CODE_ACTIVE
+    ? `Signature Solar Black Friday ${BLACK_FRIDAY.year} – ${COUPON_CODE} Stacks on Sale Prices`
+    : `Signature Solar Black Friday ${BLACK_FRIDAY.year} – Our Code ${COUPON_CODE} Has Expired`;
+}
+
 export function bfAnswer() {
+  if (!CODE_ACTIVE) {
+    return `Black Friday ${BLACK_FRIDAY.year} has passed, and our Signature Solar code ${COUPON_CODE} has expired. We're waiting on a new one from Signature Solar and will post it on our Signature Solar coupon page as soon as we have it.`;
+  }
   return `Signature Solar's Black Friday sale cuts prices on the gear itself, and ${COUPON_CODE} takes another $50 off on top. The code stacks with sale pricing. ${bfWhen()}`;
 }
 
@@ -107,10 +124,16 @@ export function bfWhen() {
 
 /** Under ~155 characters so Google doesn't truncate it. */
 export function bfDescription() {
+  if (!CODE_ACTIVE) {
+    return `Black Friday ${BLACK_FRIDAY.year} has passed and our Signature Solar code ${COUPON_CODE} has expired. When the sale usually runs, and where our next code will go.`;
+  }
   return `Signature Solar Black Friday ${BLACK_FRIDAY.year}: code ${COUPON_CODE} stacks on top of sale prices for another $50 off. Dates, how to stack it, and what to buy.`;
 }
 
 export function bfSaleStatus() {
+  if (!bfIsUpcoming()) {
+    return `Black Friday ${BLACK_FRIDAY.year} has passed. Signature Solar's Black Friday sale usually runs from the week before Black Friday through Cyber Monday. We'll update this page ahead of Black Friday ${BLACK_FRIDAY.year + 1}, on ${BLACK_FRIDAY.nextBlackFriday}.`;
+  }
   return BLACK_FRIDAY.saleAnnounced && BLACK_FRIDAY.saleWindow
     ? `Signature Solar's ${BLACK_FRIDAY.year} Black Friday sale runs ${BLACK_FRIDAY.saleWindow}.`
     : `Signature Solar hasn't announced its ${BLACK_FRIDAY.year} Black Friday dates or deals yet. We expect the sale to start the week before Black Friday and run ${bfExpectedWindow()}. We'll confirm the dates, list the deals here as soon as they're live, and re-test ${COUPON_CODE} on actual sale items.`;
@@ -136,6 +159,22 @@ export const BF_STEPS = [
 ];
 
 export function bfFaq({ lastVerified }) {
+  if (!CODE_ACTIVE) {
+    return [
+      {
+        question: "Is there a Signature Solar code for Black Friday?",
+        answer: `Not from us right now. Our code ${COUPON_CODE} has expired, and Signature Solar hasn't issued us a new one yet. We'll post it on our Signature Solar coupon page as soon as we have it.`,
+      },
+      {
+        question: "When is Signature Solar's Black Friday sale?",
+        answer: `It usually runs from the week before Black Friday through Cyber Monday. Black Friday ${BLACK_FRIDAY.year + 1} is ${BLACK_FRIDAY.nextBlackFriday}.`,
+      },
+      {
+        question: "Is Black Friday the best time to buy from Signature Solar?",
+        answer: "It's usually Signature Solar's biggest sale event of the year. If your build can wait, it's the one to wait for.",
+      },
+    ];
+  }
   return [
     {
       question: `Does ${COUPON_CODE} work during Signature Solar's Black Friday sale?`,

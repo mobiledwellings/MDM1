@@ -24,6 +24,11 @@ import {
   buildFastFacts,
   PURCHASE,
   SALE_CALENDAR,
+  CODE_ACTIVE,
+  STATUS_UPDATED,
+  STATUS_UPDATED_ISO,
+  expiredNotice,
+  pageHeadline,
 } from "../data/signature-solar-content.mjs";
 import {
   BF_PATH,
@@ -381,9 +386,15 @@ export function SignatureSolarCouponMain() {
               marginBottom: "0.625rem",
             }}
           >
-            Signature Solar Coupon Code {verifiedMonthLabel(LAST_VERIFIED_DATE)}:{" "}
-            <span style={{ whiteSpace: "nowrap" }}>{COUPON_CODE}</span>{" "}
-            <span style={{ color: HERO.textSecondary }}>for $50 Off</span>
+            {CODE_ACTIVE ? (
+              <>
+                Signature Solar Coupon Code {verifiedMonthLabel(LAST_VERIFIED_DATE)}:{" "}
+                <span style={{ whiteSpace: "nowrap" }}>{COUPON_CODE}</span>{" "}
+                <span style={{ color: HERO.textSecondary }}>for $50 Off</span>
+              </>
+            ) : (
+              pageHeadline(LAST_VERIFIED_DATE)
+            )}
           </h1>
 
           {/* Direct-answer sentence, written to be quotable verbatim by an AI
@@ -401,18 +412,24 @@ export function SignatureSolarCouponMain() {
               marginRight: "auto",
             }}
           >
-            The current Signature Solar coupon code is{" "}
-            <strong style={{ color: HERO.textSecondary }}>{COUPON_CODE}</strong>. It takes $50
-            off at{" "}
-            <a
-              href={AFFILIATE_URL}
-              target="_blank"
-              rel="noopener noreferrer sponsored"
-              style={{ color: HERO.textSecondary, textDecoration: "underline" }}
-            >
-              signaturesolar.com
-            </a>
-            , works on its own at checkout, and we re-check it every few days.
+            {CODE_ACTIVE ? (
+              <>
+                The current Signature Solar coupon code is{" "}
+                <strong style={{ color: HERO.textSecondary }}>{COUPON_CODE}</strong>. It takes $50
+                off at{" "}
+                <a
+                  href={AFFILIATE_URL}
+                  target="_blank"
+                  rel="noopener noreferrer sponsored"
+                  style={{ color: HERO.textSecondary, textDecoration: "underline" }}
+                >
+                  signaturesolar.com
+                </a>
+                , works on its own at checkout, and we re-check it every few days.
+              </>
+            ) : (
+              expiredNotice()
+            )}
           </p>
 
           {/* Code and both actions on one row instead of stacked. */}
@@ -432,7 +449,8 @@ export function SignatureSolarCouponMain() {
             <p
               className="select-all"
               style={{
-                color: HERO.text,
+                color: CODE_ACTIVE ? HERO.text : HERO.subtle,
+                textDecoration: CODE_ACTIVE ? "none" : "line-through",
                 fontSize: "clamp(1.75rem, 5vw, 2.5rem)",
                 fontWeight: 900,
                 letterSpacing: "0.12em",
@@ -443,6 +461,22 @@ export function SignatureSolarCouponMain() {
             >
               {COUPON_CODE}
             </p>
+            {!CODE_ACTIVE && (
+              <span
+                style={{
+                  fontSize: "0.6875rem",
+                  fontWeight: 700,
+                  textTransform: "uppercase",
+                  letterSpacing: "0.12em",
+                  color: HERO.textSecondary,
+                  border: `1px solid ${HERO.border}`,
+                  borderRadius: "0.25rem",
+                  padding: "0.25rem 0.5rem",
+                }}
+              >
+                Expired
+              </span>
+            )}
             <div
               style={{
                 display: "flex",
@@ -452,7 +486,7 @@ export function SignatureSolarCouponMain() {
                 gap: "0.625rem",
               }}
             >
-              <CopyButton code={COUPON_CODE} />
+              {CODE_ACTIVE && <CopyButton code={COUPON_CODE} />}
               <HeroCTA />
             </div>
           </div>
@@ -465,7 +499,7 @@ export function SignatureSolarCouponMain() {
               marginBottom: "1.25rem",
             }}
           >
-            Verified active by{" "}
+            {CODE_ACTIVE ? "Verified active" : "Updated"} by{" "}
             <a
               href="/about"
               rel="author"
@@ -474,8 +508,11 @@ export function SignatureSolarCouponMain() {
               {AUTHOR.name}
             </a>{" "}
             on{" "}
-            <time dateTime={LAST_VERIFIED_DATE} style={{ color: HERO.textSecondary }}>
-              {LAST_VERIFIED}
+            <time
+              dateTime={CODE_ACTIVE ? LAST_VERIFIED_DATE : STATUS_UPDATED_ISO}
+              style={{ color: HERO.textSecondary }}
+            >
+              {CODE_ACTIVE ? LAST_VERIFIED : STATUS_UPDATED}
             </time>
           </div>
 
@@ -1061,8 +1098,9 @@ export function SignatureSolarCouponMain() {
             }}
           >
             During an event, the price cut on the gear itself usually beats a flat $50, so if
-            you can wait, wait. {COUPON_CODE} stacks on top of sale pricing, so the best case
-            is buying during a sale and entering the code as well.
+            you can wait, wait.
+            {CODE_ACTIVE &&
+              ` ${COUPON_CODE} stacks on top of sale pricing, so the best case is buying during a sale and entering the code as well.`}
           </p>
         </div>
       </section>
@@ -1104,26 +1142,43 @@ export function SignatureSolarCouponMain() {
               marginBottom: 0,
             }}
           >
-            Code {COUPON_CODE} is issued to{" "}
+            {CODE_ACTIVE ? <>Code {COUPON_CODE} is</> : "Our Signature Solar codes are"} issued to{" "}
             <a href="/about" style={{ color: c.textBody, textDecoration: "underline" }}>
               Mobile Dwellings
             </a>{" "}
-            through our affiliate partnership with Signature Solar. I re-test it at
-            signaturesolar.com every handful of days to make sure it works and update the
-            "verified" date at the top of this page. Signature Solar rotates its coupon codes
-            about every 60 days and when a new code replaces it, that one goes here. If the
-            code ever stops working, email{" "}
+            {CODE_ACTIVE ? (
+              <>
+                through our affiliate partnership with Signature Solar. I re-test it at
+                signaturesolar.com every handful of days to make sure it works and update the
+                "verified" date at the top of this page. Signature Solar rotates its coupon codes
+                about every 60 days and when a new code replaces it, that one goes here. If the
+                code ever stops working, email{" "}
+              </>
+            ) : (
+              <>
+                through our affiliate partnership. Signature Solar rotates them, and{" "}
+                {COUPON_CODE} has expired. When we get a new code, I'll test it at checkout on
+                signaturesolar.com before it goes on this page, with the date I checked it.
+                Questions? Email{" "}
+              </>
+            )}
             <a
               href="mailto:justin@mobiledwellings.media"
               style={{ color: c.textBody, textDecoration: "underline" }}
             >
               justin@mobiledwellings.media
             </a>{" "}
-            and I'll fix it the same day. Last verified active on{" "}
-            <time dateTime={LAST_VERIFIED_DATE} style={{ color: c.textBody }}>
-              {LAST_VERIFIED}
-            </time>
-            .
+            {CODE_ACTIVE ? (
+              <>
+                and I'll fix it the same day. Last verified active on{" "}
+                <time dateTime={LAST_VERIFIED_DATE} style={{ color: c.textBody }}>
+                  {LAST_VERIFIED}
+                </time>
+                .
+              </>
+            ) : (
+              "."
+            )}
           </p>
         </div>
       </section>
@@ -1207,7 +1262,13 @@ export function SignatureSolarCouponMain() {
               marginBottom: "0.5rem",
             }}
           >
-            Use Code <span style={{ fontWeight: 900 }}>{COUPON_CODE}</span>
+            {CODE_ACTIVE ? (
+              <>
+                Use Code <span style={{ fontWeight: 900 }}>{COUPON_CODE}</span>
+              </>
+            ) : (
+              "Shop Signature Solar"
+            )}
           </h2>
           <p
             style={{
@@ -1217,7 +1278,9 @@ export function SignatureSolarCouponMain() {
               marginBottom: "1.75rem",
             }}
           >
-            $50 off · Verified {LAST_VERIFIED}
+            {CODE_ACTIVE
+              ? `$50 off · Verified ${LAST_VERIFIED}`
+              : `Our code ${COUPON_CODE} has expired. We'll post a new one here when we have it.`}
           </p>
           <FooterCTA palette={c} />
           <p
@@ -1264,9 +1327,11 @@ export function SignatureSolarCouponMain() {
             margin: "0 auto",
           }}
         >
-          Mobile Dwellings is a Signature Solar affiliate. Using code {COUPON_CODE} or the links
-          on this page kicks a commission back to us at no extra cost to you. It's how we keep
-          filming builds!
+          Mobile Dwellings is a Signature Solar affiliate.{" "}
+          {CODE_ACTIVE
+            ? `Using code ${COUPON_CODE} or the links on this page kicks`
+            : "Buying through the links on this page kicks"}{" "}
+          a commission back to us at no extra cost to you. It's how we keep filming builds!
         </p>
       </section>
     </main>

@@ -3,6 +3,7 @@
 export const BF_PATH: string;
 export const BF_URL: string;
 export const COUPON_CODE: string;
+export const CODE_ACTIVE: boolean;
 export const AFFILIATE_URL: string;
 
 export type BlackFridayDeal = { item: string; detail: string };
@@ -14,6 +15,8 @@ export const BLACK_FRIDAY: {
   blackFridayIso: string;
   cyberMonday: string;
   cyberMondayIso: string;
+  nextBlackFriday: string;
+  nextBlackFridayIso: string;
   expectedStart: string;
   expectedStartIso: string;
   saleAnnounced: boolean;
@@ -26,6 +29,7 @@ export const BLACK_FRIDAY: {
 export function bfIsUpcoming(todayIso?: string): boolean;
 export function bfCouponPageNote(): string;
 export function bfHeadline(): string;
+export function bfTitle(): string;
 export function bfAnswer(): string;
 export function bfExpectedWindow(): string;
 export function bfWhen(): string;

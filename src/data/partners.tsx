@@ -18,7 +18,7 @@
 // ──────────────────────────────────────────────────────────────────────────
 
 import { SIGNATURE_SOLAR_LAST_VERIFIED } from "./coupon-verification";
-import { COUPON_CODE } from "./signature-solar-content.mjs";
+import { COUPON_CODE, CODE_ACTIVE, expiredNotice } from "./signature-solar-content.mjs";
 
 export type PartnerProduct = {
   /** Product / category name shown as the card heading. */
@@ -149,7 +149,8 @@ const signatureSolar: Partner = {
   affiliateUrl: "https://signaturesolar.com/?ref=mobiledwellings",
   ctaLabel: "Shop Signature Solar →",
   externalPath: "/signature-solar-coupon",
-  coupon: {
+  // No coupon block while the code is expired, so /partners shows no dead code.
+  coupon: !CODE_ACTIVE ? undefined : {
     code: COUPON_CODE,
     discount: "$50",
     // Ongoing offer — no expiry published. Freshness is carried by
@@ -172,16 +173,19 @@ const signatureSolar: Partner = {
     },
   },
   intro: [
-    `Signature Solar supplies the EG4 inverters, lithium batteries, and solar panels we install in skoolies and overland rigs. Use code ${COUPON_CODE} for $50 off.`,
+    `Signature Solar supplies the EG4 inverters, lithium batteries, and solar panels we install in skoolies and overland rigs.${CODE_ACTIVE ? ` Use code ${COUPON_CODE} for $50 off.` : ""}`,
   ],
   about:
     "Signature Solar is our go-to source for off-grid electrical components. We've installed their EG4 gear in multiple builds featured on the channel.",
   products: [],
   faqs: [],
   seo: {
-    title: `Signature Solar Coupon Code ${COUPON_CODE}`,
-    description:
-      `Use coupon code ${COUPON_CODE} at Signature Solar for $50 off orders over $500.`,
+    title: CODE_ACTIVE
+      ? `Signature Solar Coupon Code ${COUPON_CODE}`
+      : `Signature Solar Coupon Code – ${COUPON_CODE} Has Expired`,
+    description: CODE_ACTIVE
+      ? `Use coupon code ${COUPON_CODE} at Signature Solar for $50 off orders over $500.`
+      : expiredNotice(),
     keywords: `signature solar coupon code, ${COUPON_CODE}, EG4 coupon code`,
     ogImage: `${SITE}/og-signature-solar.jpg`,
   },

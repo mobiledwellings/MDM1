@@ -11,6 +11,9 @@ import {
   COUPON_CODE,
   PREVIOUS_CODE,
   CODE_CHANGED_ON,
+  CODE_ACTIVE,
+  expiredNotice,
+  pageHeadline,
 } from "../data/signature-solar-content.mjs";
 
 /**
@@ -38,6 +41,8 @@ type CouponOffer = {
   /** Short positioning line under the brand name. */
   kicker: string;
   code: string;
+  /** True when the code no longer works: shown struck through, no copy button. */
+  expired?: boolean;
   /** Affiliate URL — the primary CTA target. */
   url: string;
   ctaLabel: string;
@@ -68,6 +73,7 @@ const SIGNATURE_SOLAR_OFFER: CouponOffer = {
   brand: "Signature Solar",
   kicker: "Our pick for inverters, batteries and solar panels",
   code: COUPON_CODE,
+  expired: !CODE_ACTIVE,
   url: "https://signaturesolar.com/?ref=mobiledwellings",
   ctaLabel: "Shop Signature Solar →",
   // The $500 floor lives in finePrint, not here. This blurb is the most
@@ -78,14 +84,15 @@ const SIGNATURE_SOLAR_OFFER: CouponOffer = {
   // Still disclosed below, where terms belong. Matches the coupon page, which
   // previously said "works on its own at checkout" while this card said
   // "orders over $500" — same offer, two framings, on one site.
-  blurb:
-    "$50 off sitewide, stacks with sales and free shipping promotions.",
-  finePrint:
+  blurb: CODE_ACTIVE
+    ? "$50 off sitewide, stacks with sales and free shipping promotions."
+    : expiredNotice(),
+  finePrint: !CODE_ACTIVE ? "" :
     `Apply at checkout on signaturesolar.com. Works on most products sitewide. Signature Solar's $50 codes require a $500 minimum order. Replaced ${PREVIOUS_CODE} on ${CODE_CHANGED_ON}.`,
   // Shared with the /signature-solar-coupon page so the two dates can't drift.
   // Both are re-stamped by `npm run verify-coupon`.
-  verifiedOn: SIGNATURE_SOLAR_LAST_VERIFIED,
-  verifiedOnIso: SIGNATURE_SOLAR_LAST_VERIFIED_DATE,
+  verifiedOn: CODE_ACTIVE ? SIGNATURE_SOLAR_LAST_VERIFIED : undefined,
+  verifiedOnIso: CODE_ACTIVE ? SIGNATURE_SOLAR_LAST_VERIFIED_DATE : undefined,
   detailsHref: "/signature-solar-coupon",
   ticketBg: BRAND_INK,
   codeColor: "#ffde5a", // Mobile Dwellings logo yellow (Header.tsx)
@@ -146,6 +153,27 @@ function CouponCard({ offer }: { offer: CouponOffer }) {
       <h3 className="text-lg font-bold text-neutral-900 dark:text-white mb-1">{offer.brand}</h3>
       <p className="text-xs text-neutral-500 dark:text-neutral-400 mb-4">{offer.kicker}</p>
 
+      {offer.expired ? (
+        <div
+          className="flex flex-wrap items-center justify-center gap-3 border-2 border-dashed rounded-lg px-4 py-4 mb-6"
+          style={{ backgroundColor: offer.ticketBg, borderColor: "#737373" }}
+        >
+          <span className="text-xs uppercase" style={{ letterSpacing: "0.18em", color: "#a3a3a3" }}>
+            Expired
+          </span>{" "}
+          <span
+            className="font-mono font-bold leading-none"
+            style={{
+              color: "#a3a3a3",
+              fontSize: "clamp(1.5rem, 5vw, 2.25rem)",
+              letterSpacing: "0.06em",
+              textDecoration: "line-through",
+            }}
+          >
+            {offer.code}
+          </span>
+        </div>
+      ) : (
       <button
         type="button"
         onClick={copy}
@@ -178,8 +206,10 @@ function CouponCard({ offer }: { offer: CouponOffer }) {
           {offer.code}
         </span>
       </button>
+      )}
 
       <div className="flex flex-wrap gap-4 justify-center mb-6">
+        {!offer.expired && (
         <button
           onClick={copy}
           aria-label={`Copy coupon code ${offer.code}`}
@@ -200,6 +230,7 @@ function CouponCard({ offer }: { offer: CouponOffer }) {
             </>
           )}
         </button>
+        )}
         <a
           href={offer.url}
           target="_blank"
@@ -262,8 +293,14 @@ export function DealsCouponHero() {
                     hardcoded, so `npm run verify-coupon` moves it and it can't
                     drift into claiming a currency the page no longer has. */}
                 <h1 className="text-center mb-8 dark:text-white text-3xl md:text-4xl font-bold text-neutral-800">
-                  Signature Solar Coupon Code {SIGNATURE_SOLAR_OFFER.code} – Works Sitewide,
-                  Verified {verifiedMonthLabel(SIGNATURE_SOLAR_LAST_VERIFIED_DATE)}
+                  {CODE_ACTIVE ? (
+                    <>
+                      Signature Solar Coupon Code {SIGNATURE_SOLAR_OFFER.code} – Works Sitewide,
+                      Verified {verifiedMonthLabel(SIGNATURE_SOLAR_LAST_VERIFIED_DATE)}
+                    </>
+                  ) : (
+                    pageHeadline(SIGNATURE_SOLAR_LAST_VERIFIED_DATE)
+                  )}
                 </h1>
 
                 {/* Partner coupons — side by side on desktop, stacked on
@@ -274,14 +311,16 @@ export function DealsCouponHero() {
                   {COUPON_OFFERS.map((offer) => (
                     <CouponCard key={offer.code} offer={offer} />
                   ))}
-                  <p className="text-center text-sm mt-4">
-                    <a
-                      href="/signature-solar-black-friday"
-                      className="underline text-neutral-700 dark:text-neutral-300"
-                    >
-                      Black Friday: {COUPON_CODE} stacks on top of sale prices →
-                    </a>
-                  </p>
+                  {CODE_ACTIVE && (
+                    <p className="text-center text-sm mt-4">
+                      <a
+                        href="/signature-solar-black-friday"
+                        className="underline text-neutral-700 dark:text-neutral-300"
+                      >
+                        Black Friday: {COUPON_CODE} stacks on top of sale prices →
+                      </a>
+                    </p>
+                  )}
                 </div>
 
                 {/* At-a-glance spec block, mirroring the one on

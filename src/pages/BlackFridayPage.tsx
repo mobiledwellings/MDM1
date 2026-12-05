@@ -6,6 +6,7 @@ import {
   BF_URL,
   BLACK_FRIDAY,
   bfDescription,
+  bfTitle,
 } from "../data/black-friday-content.mjs";
 import { BlackFridayMain } from "./BlackFridayMain";
 import { useIsDarkMode, LIGHT, DARK } from "./SignatureSolarCouponMain";
@@ -21,7 +22,7 @@ export function BlackFridayPage() {
   return (
     <>
       <SEO
-        title={`Signature Solar Black Friday ${BLACK_FRIDAY.year} – ${COUPON_CODE} Stacks on Sale Prices`}
+        title={bfTitle()}
         description={bfDescription()}
         keywords={`signature solar black friday, signature solar black friday sale, signature solar black friday ${BLACK_FRIDAY.year}, signature solar cyber monday, EG4 black friday, signature solar coupon code, ${COUPON_CODE}`}
         url={BF_URL}

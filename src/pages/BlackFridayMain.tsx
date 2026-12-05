@@ -5,9 +5,11 @@ import {
 } from "../data/coupon-verification";
 import {
   COUPON_CODE,
+  CODE_ACTIVE,
   AFFILIATE_URL,
   BLACK_FRIDAY,
   BF_STEPS,
+  bfIsUpcoming,
   bfHeadline,
   bfAnswer,
   bfSaleStatus,
@@ -117,7 +119,12 @@ export function BlackFridayMain() {
               margin: "0 0 0.625rem",
             }}
           >
-            {BLACK_FRIDAY.saleAnnounced && BLACK_FRIDAY.saleWindow ? (
+            {!bfIsUpcoming() ? (
+              <>
+                Black Friday {BLACK_FRIDAY.year} has passed · Next:{" "}
+                <time dateTime={BLACK_FRIDAY.nextBlackFridayIso}>{BLACK_FRIDAY.nextBlackFriday}</time>
+              </>
+            ) : BLACK_FRIDAY.saleAnnounced && BLACK_FRIDAY.saleWindow ? (
               <>Black Friday {BLACK_FRIDAY.year} · {BLACK_FRIDAY.saleWindow}</>
             ) : (
               <>
@@ -164,6 +171,7 @@ export function BlackFridayMain() {
               marginBottom: "0.875rem",
             }}
           >
+            {CODE_ACTIVE && (
             <p
               className="select-all"
               style={{
@@ -177,8 +185,9 @@ export function BlackFridayMain() {
             >
               {COUPON_CODE}
             </p>
+            )}
             <div style={{ display: "flex", flexWrap: "wrap", gap: "0.625rem", justifyContent: "center" }}>
-              <CopyCode />
+              {CODE_ACTIVE && <CopyCode />}
               <a
                 href={AFFILIATE_URL}
                 target="_blank"
@@ -200,14 +209,25 @@ export function BlackFridayMain() {
           </div>
 
           <p style={{ fontSize: "0.75rem", color: HERO.muted, margin: 0 }}>
-            Code verified active on{" "}
-            <time dateTime={SIGNATURE_SOLAR_LAST_VERIFIED_DATE} style={{ color: HERO.textSecondary }}>
-              {SIGNATURE_SOLAR_LAST_VERIFIED}
-            </time>{" "}
-            ·{" "}
-            <a href="/signature-solar-coupon" style={{ color: HERO.textSecondary }}>
-              Full code details
-            </a>
+            {CODE_ACTIVE ? (
+              <>
+                Code verified active on{" "}
+                <time dateTime={SIGNATURE_SOLAR_LAST_VERIFIED_DATE} style={{ color: HERO.textSecondary }}>
+                  {SIGNATURE_SOLAR_LAST_VERIFIED}
+                </time>{" "}
+                ·{" "}
+                <a href="/signature-solar-coupon" style={{ color: HERO.textSecondary }}>
+                  Full code details
+                </a>
+              </>
+            ) : (
+              <>
+                Our next code goes on our{" "}
+                <a href="/signature-solar-coupon" style={{ color: HERO.textSecondary }}>
+                  Signature Solar coupon page
+                </a>
+              </>
+            )}
           </p>
         </div>
       </section>
@@ -238,7 +258,8 @@ export function BlackFridayMain() {
         </div>
       </section>
 
-      {/* ─── HOW TO STACK ─── */}
+      {/* ─── HOW TO STACK (only while we have a working code) ─── */}
+      {CODE_ACTIVE && (
       <section style={{ ...section, backgroundColor: c.altBg }}>
         <div style={wrap}>
           <h2 style={h2}>How to Stack {COUPON_CODE} With Black Friday Pricing</h2>
@@ -262,6 +283,7 @@ export function BlackFridayMain() {
           </p>
         </div>
       </section>
+      )}
 
       {/* ─── FAQ ─── */}
       <section style={{ ...section, backgroundColor: c.sectionBg }}>
@@ -281,8 +303,9 @@ export function BlackFridayMain() {
       {/* ─── DISCLOSURE ─── */}
       <section style={{ padding: "1.5rem", backgroundColor: c.sectionBg }}>
         <p style={{ maxWidth: "42rem", margin: "0 auto", textAlign: "center", fontSize: "0.75rem", color: c.textSubtle, lineHeight: 1.6 }}>
-          Mobile Dwellings is a Signature Solar affiliate. Using code {COUPON_CODE} or the links on
-          this page earns us a commission at no extra cost to you.
+          Mobile Dwellings is a Signature Solar affiliate.{" "}
+          {CODE_ACTIVE ? `Using code ${COUPON_CODE} or the links on this page earns` : "Buying through the links on this page earns"}{" "}
+          us a commission at no extra cost to you.
         </p>
       </section>
     </main>

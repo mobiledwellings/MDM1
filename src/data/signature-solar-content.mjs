@@ -28,6 +28,55 @@
 export const COUPON_CODE = "GET50MD";
 
 /**
+ * Whether we have a working Signature Solar code right now.
+ *
+ * false since December 5, 2026: GET50MD expired and Signature Solar hasn't
+ * issued a replacement yet. Every surface that shows the code reads this flag
+ * (the coupon page, /deals, the Black Friday page, /partners, the story
+ * callouts, and the prerendered titles, descriptions and schema) and switches
+ * to an honest "expired, new code coming" state instead of advertising a dead
+ * code. The URLs all stay live, so their rankings are waiting when a code
+ * comes back.
+ *
+ * When a new code arrives and has been tested at checkout:
+ *   PREVIOUS_CODE = "GET50MD", COUPON_CODE = the new code,
+ *   CODE_CHANGED_ON = that date, CODE_ACTIVE = true,
+ *   then `npm run verify-coupon` and put the code back on the deals catalog.
+ * public/llms.txt is static; edit its Signature Solar lines by hand.
+ */
+export const CODE_ACTIVE = false;
+
+/** When the expired state went up. The page's dateModified while CODE_ACTIVE is false. */
+export const STATUS_UPDATED = "December 5, 2026";
+export const STATUS_UPDATED_ISO = "2026-12-05";
+
+/** The notice shown wherever the code used to be. */
+export function expiredNotice() {
+  return `Our code ${COUPON_CODE} has expired. We're waiting on a new one from Signature Solar and will post it here as soon as we have it.`;
+}
+
+/** The coupon page H1 and Article headline. */
+export function pageHeadline(lastVerifiedDate) {
+  return CODE_ACTIVE
+    ? `Signature Solar Coupon Code ${verifiedMonthLabel(lastVerifiedDate)}: ${COUPON_CODE} for $50 Off`
+    : `Signature Solar Coupon Code: ${COUPON_CODE} Has Expired`;
+}
+
+/** The coupon page <title>, without the site suffix. */
+export function pageTitle(lastVerifiedDate) {
+  return CODE_ACTIVE
+    ? `Signature Solar Coupon Code ${verifiedMonthLabel(lastVerifiedDate)} – ${COUPON_CODE} Gets $50 Off`
+    : `Signature Solar Coupon Code – ${COUPON_CODE} Has Expired`;
+}
+
+/** The code sentence in each story's "A note on the power system" callout. */
+export function storyCodeLine(href) {
+  return CODE_ACTIVE
+    ? `Our [curated list of the gear worth looking at](${href}) carries the current code, **${COUPON_CODE}**, for $50 off.`
+    : `Our [curated list of the gear worth looking at](${href}) is the place to start. We'll post our next Signature Solar code there when we have it.`;
+}
+
+/**
  * The code COUPON_CODE replaced, and when.
  *
  * Older videos, reels and aggregator listings keep showing a code long after
@@ -61,6 +110,9 @@ export const DATE_PUBLISHED = "2026-05-05";
  * appeared in, which is the one part a coupon aggregator can't copy.
  */
 export function pageDescription(lastVerified) {
+  if (!CODE_ACTIVE) {
+    return `Our Signature Solar coupon code ${COUPON_CODE} has expired, and we're waiting on a new one. We'll post it here as soon as we have it.`;
+  }
   return `The current Signature Solar coupon code is ${COUPON_CODE}. $50 off sitewide at signaturesolar.com, works on its own at checkout. Verified ${lastVerified}.`;
 }
 
@@ -76,7 +128,7 @@ export const FEATURED_VIDEO = {
   title:
     "Justin from Mobile Dwellings reviews EG4 Server Rack Batteries in the Gilligan Phantom 40-foot skoolie",
   description:
-    `Justin from Mobile Dwellings reviews his favorite lithium batteries and explains why the EG4 Server Rack Batteries (LiFePower4) consistently provided the best long-term value in his off-grid builds. He installed 3 of them in his 40-foot skoolie, Gilligan Phantom. It's the same gear sold by Signature Solar with code ${COUPON_CODE}.`,
+    `Justin from Mobile Dwellings reviews his favorite lithium batteries and explains why the EG4 Server Rack Batteries (LiFePower4) consistently provided the best long-term value in his off-grid builds. He installed 3 of them in his 40-foot skoolie, Gilligan Phantom.${CODE_ACTIVE ? ` It's the same gear sold by Signature Solar with code ${COUPON_CODE}.` : " It's the same gear Signature Solar sells."}`,
   caption:
     "Watch Justin from Mobile Dwellings review his favorite lithium batteries. The EG4 Server Rack Batteries consistently provided the best long term value and he installed 3 of them in his 40 foot Skoolie, Gilligan Phantom",
   uploadDate: "2025-07-04T12:00:00Z",
@@ -154,7 +206,7 @@ export const BUILD_SHOTS = [
     videoTitle:
       "Brian and Amber's 40-foot skoolie The Beers Bus: EG4 Server Rack Battery bank and Victron components tour",
     videoDescription:
-      `Mobile Dwellings tours The Beers Bus, Brian and Amber's 40-foot skoolie running 4 EG4 Server Rack Batteries (LiFePower4, 25.6V 200Ah, 5,120 Wh each) wired into a full Victron suite (MPPT charge controllers, Cerbo GX, Orion-Tr Smart DC-DC chargers) for a ~20 kWh off-grid build using gear from Signature Solar with code ${COUPON_CODE}.`,
+      `Mobile Dwellings tours The Beers Bus, Brian and Amber's 40-foot skoolie running 4 EG4 Server Rack Batteries (LiFePower4, 25.6V 200Ah, 5,120 Wh each) wired into a full Victron suite (MPPT charge controllers, Cerbo GX, Orion-Tr Smart DC-DC chargers) for a ~20 kWh off-grid build using gear from Signature Solar${CODE_ACTIVE ? ` with code ${COUPON_CODE}` : ""}.`,
     uploadDate: "2025-10-12T12:00:00Z",
     dealsHref: "/deals?filter=batteries",
     dealsCtaLabel: "Recommended Lithium Batteries in our gear shop →",
@@ -192,7 +244,7 @@ export const GEAR_ITEMS = [
   },
 ];
 
-export const FAQ_ITEMS = [
+const ACTIVE_FAQ_ITEMS = [
   {
     question: `How does the ${COUPON_CODE} code work?`,
     // The $500 floor is framed as a property of Signature Solar's codes rather
@@ -240,6 +292,35 @@ export const FAQ_ITEMS = [
 ];
 
 /**
+ * FAQ while CODE_ACTIVE is false. It answers what people now arrive asking
+ * (does the code still work?) and drops every answer that promises it does.
+ * The two answers about Signature Solar itself carry over unchanged.
+ */
+const EXPIRED_FAQ_ITEMS = [
+  {
+    question: "Is there a working Signature Solar coupon code right now?",
+    answer: `Not from us at the moment. Our code ${COUPON_CODE} has expired, and Signature Solar hasn't issued us a new one yet. We'll post it on this page as soon as we have it.`,
+  },
+  {
+    question: `Does ${COUPON_CODE} still work?`,
+    answer: `No. ${COUPON_CODE} has expired. Signature Solar rotates its codes, and older videos, reels and coupon sites may still list ${COUPON_CODE}, but it won't apply at checkout.`,
+  },
+  {
+    question: "When is the best time to buy from Signature Solar?",
+    answer: "During one of its sales. Signature Solar runs sales around Presidents' Day, Memorial Day, the Fourth of July, Labor Day and Black Friday, and during an event the price cut on the gear itself usually beats a flat $50 code. Our sale calendar lists what we watch for in each one.",
+  },
+  {
+    question: "Does Signature Solar offer free shipping?",
+    answer: "Signature Solar ships most items freight and runs free-shipping promotions, sometimes on select items and sometimes sitewide.",
+  },
+  ...ACTIVE_FAQ_ITEMS.filter((f) =>
+    ["Is Signature Solar legit?", "Is Signature Solar a good fit for skoolie and van builds?"].includes(f.question)
+  ),
+];
+
+export const FAQ_ITEMS = CODE_ACTIVE ? ACTIVE_FAQ_ITEMS : EXPIRED_FAQ_ITEMS;
+
+/**
  * Build the full schema.org @graph for the coupon page.
  *
  * Takes the verification dates as arguments rather than importing them, so this
@@ -284,6 +365,14 @@ export function verifiedMonthLabel(isoDate) {
  * `iso` marks the row that should render inside a <time> element.
  */
 export function buildFastFacts({ lastVerified, lastVerifiedDate }) {
+  if (!CODE_ACTIVE) {
+    return [
+      { label: "Retailer", value: "Signature Solar (signaturesolar.com)" },
+      { label: "Our code", value: `${COUPON_CODE} (expired)` },
+      { label: "Status", value: "Waiting on a new code from Signature Solar" },
+      { label: "Updated", value: `${STATUS_UPDATED} by ${AUTHOR.name}`, iso: STATUS_UPDATED_ISO },
+    ];
+  }
   return [
     { label: "Retailer", value: "Signature Solar (signaturesolar.com)" },
     { label: "Coupon code", value: COUPON_CODE, isCode: true },
@@ -313,13 +402,13 @@ export function buildSignatureSolarSchema({ lastVerified, lastVerifiedDate }) {
         "@id": PAGE_URL,
         "url": PAGE_URL,
         "mainEntityOfPage": PAGE_URL,
-        "headline": `Signature Solar Coupon Code ${verifiedMonthLabel(lastVerifiedDate)}: ${COUPON_CODE} for $50 Off`,
-        "name": `Signature Solar Coupon Code ${verifiedMonthLabel(lastVerifiedDate)} – ${COUPON_CODE} Gets $50 Off | Mobile Dwellings`,
+        "headline": pageHeadline(lastVerifiedDate),
+        "name": `${pageTitle(lastVerifiedDate)} | Mobile Dwellings`,
         "description": pageDescription(lastVerified),
         "image": `${SITE_URL}/og-signature-solar.jpg`,
         "inLanguage": "en-US",
         "datePublished": DATE_PUBLISHED,
-        "dateModified": lastVerifiedDate,
+        "dateModified": CODE_ACTIVE ? lastVerifiedDate : STATUS_UPDATED_ISO,
         "author": { "@id": `${SITE_URL}/#justin` },
         "publisher": { "@id": `${SITE_URL}/#organization` },
       },
@@ -346,7 +435,9 @@ export function buildSignatureSolarSchema({ lastVerified, lastVerifiedDate }) {
           "https://www.instagram.com/mobiledwellings",
         ],
       },
-      {
+      // No Offer while the code is expired: it would tell crawlers a dead code
+      // is a live deal.
+      ...(CODE_ACTIVE ? [{
         "@type": "Offer",
         "name": "Mobile Dwellings Signature Solar Discount Code",
         "description": `Save $50 at Signature Solar with coupon code ${COUPON_CODE}. Applies sitewide: EG4 inverters, lithium batteries, solar panels, and complete off-grid kits.`,
@@ -372,7 +463,7 @@ export function buildSignatureSolarSchema({ lastVerified, lastVerifiedDate }) {
           "name": "Signature Solar",
           "url": AFFILIATE_URL,
         },
-      },
+      }] : []),
       {
         "@type": "FAQPage",
         "@id": `${PAGE_URL}#faq`,
