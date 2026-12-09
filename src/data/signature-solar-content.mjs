@@ -464,15 +464,9 @@ export function buildSignatureSolarSchema({ lastVerified, lastVerifiedDate }) {
           "url": AFFILIATE_URL,
         },
       }] : []),
-      {
-        "@type": "FAQPage",
-        "@id": `${PAGE_URL}#faq`,
-        "mainEntity": FAQ_ITEMS.map((faq) => ({
-          "@type": "Question",
-          "name": faq.question,
-          "acceptedAnswer": { "@type": "Answer", "text": faq.answer },
-        })),
-      },
+      // No FAQPage: the visible FAQ was removed from the coupon page on
+      // 2026-12-09, and FAQ markup must match what's on the page. FAQ_ITEMS is
+      // kept so it can be restored.
       {
         "@type": "VideoObject",
         "name": FEATURED_VIDEO.title,
