@@ -73,7 +73,7 @@ export function pageTitle(lastVerifiedDate) {
 export function storyCodeLine(href) {
   return CODE_ACTIVE
     ? `Our [curated list of the gear worth looking at](${href}) carries the current code, **${COUPON_CODE}**, for $50 off.`
-    : `Our [curated list of the gear worth looking at](${href}) is the place to start. We'll post our next Signature Solar code there when we have it.`;
+    : `Our [curated list of the gear worth looking at](${href}) is the place to start.`;
 }
 
 /**

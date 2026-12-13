@@ -1878,7 +1878,7 @@ export const STORIES = [
         "head": "A note on the power system",
         "paras": [
           "**Signature Solar** is our go-to for solar panels, lithium batteries, mini splits and [Victron gear](/deals?filter=inverters).",
-          storyCodeLine("/signature-solar-coupon"),
+          storyCodeLine("/deals"),
           "Some links in this article are affiliate links. If you buy through them, Mobile Dwellings may earn a commission at no extra cost to you."
         ],
         "t": "quote"
@@ -2016,7 +2016,7 @@ export const STORIES = [
       },
       {
         "t": "p",
-        "v": "On the roof: [a kilowatt of solar](/signature-solar-coupon), an air conditioner, Starlink, one original school bus hatch over the bedroom, and a deck they nearly didn't build because it was extra money and extra work. They now describe it as the best decision they made."
+        "v": "On the roof: [a kilowatt of solar](/deals), an air conditioner, Starlink, one original school bus hatch over the bedroom, and a deck they nearly didn't build because it was extra money and extra work. They now describe it as the best decision they made."
       },
       {
         "t": "img",
@@ -2056,7 +2056,7 @@ export const STORIES = [
         "head": "A note on the power system",
         "paras": [
           "**Signature Solar** is our go-to for solar panels, lithium batteries, mini splits and [Victron gear](/deals?filter=inverters).",
-          storyCodeLine("/signature-solar-coupon"),
+          storyCodeLine("/deals"),
           "We earn a commission on sales through our links, at no extra cost to you."
         ],
         "t": "quote"

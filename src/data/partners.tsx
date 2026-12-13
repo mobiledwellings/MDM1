@@ -430,7 +430,10 @@ const wattCycle: Partner = {
 // ──────────────────────────────────────────────────────────────────────────
 // Registry. Order here = order on the /partners hub and the nav dropdown.
 // ──────────────────────────────────────────────────────────────────────────
-export const PARTNERS: Partner[] = [signatureSolar, onxOffroad, wattCycle];
+// Signature Solar was taken off /partners on 2026-12-13 along with its coupon
+// page; /partners/signature-solar 301s to /deals (public/_redirects). The
+// entry above is kept so it can be restored.
+export const PARTNERS: Partner[] = [onxOffroad, wattCycle];
 
 // Staging area for partners that are written but not yet live. Move one into
 // PARTNERS above and add its sitemap / prerender / llms.txt entries to publish.

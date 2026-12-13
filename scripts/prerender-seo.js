@@ -120,19 +120,6 @@ const pages = [
     noscript: '',
   },
   {
-    route: '/signature-solar-coupon',
-    image: 'https://mobiledwellings.media/og-signature-solar.png',
-    title: 'Signature Solar Coupon Code 2026 – {{COUPON_CODE}} Gets $50 Off | Mobile Dwellings',
-    description: 'The current Signature Solar coupon code is {{COUPON_CODE}}. It takes $50 off at signaturesolar.com and works on its own at checkout. Verified every few days by Justin Smith of Mobile Dwellings, who runs EG4 gear in a 40-foot skoolie.',
-    keywords: 'signature solar coupon code, signature solar coupon code 2026, signature solar discount code, {{COUPON_CODE}}, signature solar promo code, EG4 coupon code, signature solar off grid discount, skoolie solar discount, van life solar coupon, mobile dwellings coupon, EG4 battery discount, signature solar deals',
-    noscript: 'Mobile Dwellings exclusive Signature Solar coupon code {{COUPON_CODE}}: $50 off at signaturesolar.com. Checked every few days. Works on EG4 batteries, inverters, solar panels, and more.',
-    // The full schema graph (WebPage, Person, Organization, Offer, FAQPage,
-    // VideoObject(s), ImageObject(s)) is injected at runtime by
-    // SignatureSolarCouponPage.tsx via react-helmet-async. Don't duplicate
-    // any of those entities here — Google flags duplicate FAQPage / Offer
-    // entries on the same URL as a critical structured-data issue.
-  },
-  {
     route: '/stories',
     title: 'Stories | Skoolie and Van Conversion Tours | Mobile Dwellings',
     description: 'Long-form tours of converted school buses, vans and overland rigs: how they were built, what they cost, and what their owners would do differently.',
@@ -142,8 +129,8 @@ const pages = [
   {
     route: '/partners',
     title: 'Our Partners: Brands We Trust | Mobile Dwellings',
-    description: 'The brands Mobile Dwellings partners with for skoolie, van, and overland builds: Signature Solar, onX Offroad, and WattCycle. Most offer an exclusive discount.',
-    keywords: 'mobile dwellings partners, skoolie gear, van life brands, overland gear, signature solar, onx offroad, wattcycle, skoolie discount codes, off grid gear deals',
+    description: 'The brands Mobile Dwellings partners with for skoolie, van, and overland builds, like onX Offroad and WattCycle. Most offer an exclusive discount.',
+    keywords: 'mobile dwellings partners, skoolie gear, van life brands, overland gear, onx offroad, wattcycle, skoolie discount codes, off grid gear deals',
     noscript: 'Mobile Dwellings partners: the brands we trust for skoolie, van, and overland builds, most with an exclusive discount code.',
   },
   {
@@ -477,39 +464,11 @@ async function main() {
       if (typeof v === 'string') page[k] = v.split('{{COUPON_CODE}}').join(content.COUPON_CODE);
     }
   }
-  const schema = content.buildSignatureSolarSchema(readCouponVerification());
-  const couponPage = pages.find((p) => p.route === '/signature-solar-coupon');
-  if (!couponPage) {
-    throw new Error('No /signature-solar-coupon entry in pages[] — cannot bake its schema.');
-  }
-  couponPage.extraStructuredData = schemaScript(schema);
-
-  // Title carries the month the code was last verified, derived from the same
-  // stamp as everything else on the page — so it can never claim a freshness
-  // that isn't real, and never goes stale the way a hardcoded "September 2026"
-  // would on October 1.
+  // /signature-solar-coupon was taken offline on 2026-12-13; it 301s to /deals
+  // (public/_redirects). The SSR bundle and verification stamp are still used
+  // by the pages below.
   const verification = readCouponVerification();
-  const monthLabel = content.verifiedMonthLabel(verification.lastVerifiedDate);
-  couponPage.title = `${content.pageTitle(verification.lastVerifiedDate)} | Mobile Dwellings`;
-
-  // Description and noscript come from the same shared helper as the on-page
-  // copy and the Article schema, so every surface says one thing.
-  //
-  // The old description ran 225 characters and was truncated at ~155 in the
-  // SERP, cutting the author credibility line entirely. The old noscript was
-  // written when this page had no prerendered body — it was the first text a
-  // crawler read and still described the code as working on "EG4 batteries,
-  // inverters, solar panels", the category enumeration replaced by "sitewide"
-  // everywhere else.
-  couponPage.description = content.pageDescription(verification.lastVerified);
-  couponPage.noscript = couponPage.description;
-
-  // Render the page's real React component to HTML so the served bytes carry
-  // the actual copy — headings, the coupon code, the FAQ answers. Built by
-  // `vite build --config vite.ssr.config.ts` immediately before this script.
   const ssr = await import('../.ssr-build/entry-ssr.mjs');
-  couponPage.bodyHtml = ssr.renderSignatureSolarMain();
-  console.log(`   🧩 Rendered coupon page content: ${couponPage.bodyHtml.length.toLocaleString()} bytes`);
 
   // /wattcycle-black-friday: same pattern, targets "wattcycle black friday".
   const wcbf = await import('../src/data/wattcycle-black-friday-content.mjs');

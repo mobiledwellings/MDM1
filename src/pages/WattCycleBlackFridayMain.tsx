@@ -359,10 +359,10 @@ export function WattCycleBlackFridayMain() {
           </ol>
           <p style={{ ...p, marginBottom: 0 }}>
             Building on 48V and comparing brands?{" "}
-            <a href="/signature-solar-coupon" style={{ color: c.text, textDecoration: "underline" }}>
-              See our Signature Solar page
-            </a>{" "}
-            for EG4 gear.
+            <a href="/deals" style={{ color: c.text, textDecoration: "underline" }}>
+              See the EG4 gear we run in real builds
+            </a>
+            .
           </p>
         </div>
       </section>

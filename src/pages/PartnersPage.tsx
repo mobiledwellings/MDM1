@@ -201,8 +201,8 @@ export function PartnersPage() {
     <>
       <SEO
         title="Our Partners: Brands We Trust"
-        description="The brands Mobile Dwellings partners with for skoolie, van, and overland builds: Signature Solar, onX Offroad, and WattCycle. Most offer an exclusive discount."
-        keywords="mobile dwellings partners, skoolie gear, van life brands, overland gear, signature solar, onx offroad, wattcycle, skoolie discount codes, off grid gear deals"
+        description="The brands Mobile Dwellings partners with for skoolie, van, and overland builds, like onX Offroad and WattCycle. Most offer an exclusive discount."
+        keywords="mobile dwellings partners, skoolie gear, van life brands, overland gear, onx offroad, wattcycle, skoolie discount codes, off grid gear deals"
         url={`${SITE}/partners`}
         type="website"
       />
