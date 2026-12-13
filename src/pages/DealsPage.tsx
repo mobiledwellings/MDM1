@@ -8,7 +8,6 @@ import { ImageWithFallback } from "../components/figma/ImageWithFallback";
 // The coupon block lives in its own component so the build can render it to
 // static HTML — see the note at the top of that file.
 import { DealsCouponHero } from "../components/DealsCouponHero";
-import { COUPON_CODE, CODE_ACTIVE } from "../data/signature-solar-content.mjs";
 import { useDeals, Product, ProductCategory } from "../contexts/DealsContext";
 import { useAdmin } from "../contexts/AdminContext";
 import { Input } from "../components/ui/input";
@@ -373,17 +372,9 @@ export function DealsPage() {
   return (
     <>
       <SEO
-        title={
-          CODE_ACTIVE
-            ? `Signature Solar Coupon Code ${COUPON_CODE} – Best Gear for Skoolies & Overland Rigs`
-            : `Signature Solar Coupon Code ${COUPON_CODE} Expired – Best Gear for Skoolies & Overland Rigs`
-        }
-        description={
-          CODE_ACTIVE
-            ? `Exclusive Signature Solar coupon code: ${COUPON_CODE}. Save on EG4 inverters, lithium batteries, solar panels, and more. Best gear for skoolies, bus conversions, and overland rigs, tested in real builds.`
-            : `Our Signature Solar code ${COUPON_CODE} has expired, and we'll post a new one here. Until then, the gear we run in real skoolie and overland builds.`
-        }
-        keywords="Signature Solar coupon code, Signature Solar discount code, Signature Solar promo code, EG4 coupon code, Signature Solar deals, best inverter for skoolie, best lithium battery for bus conversion, skoolie solar panels, best mini split for skoolie, overland rig solar setup, bus conversion electrical, skoolie gear, off-grid solar kit, best charge controller for skoolie, overland rig battery, EG4 inverter coupon, Signature Solar skoolie"
+        title="Off-Grid Gear for Skoolies, Vans & Overland Rigs"
+        description="Inverters, lithium batteries, solar panels, mini splits and more, tested in real skoolie, van and overland builds by the Mobile Dwellings team."
+        keywords="skoolie gear, off-grid gear, best inverter for skoolie, best lithium battery for bus conversion, skoolie solar panels, best mini split for skoolie, overland rig solar setup, bus conversion electrical, off-grid solar kit, best charge controller for skoolie, overland rig battery, van conversion gear"
         url="https://mobiledwellings.media/deals"
       />
 

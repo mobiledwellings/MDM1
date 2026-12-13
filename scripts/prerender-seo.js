@@ -76,18 +76,13 @@ const pages = [
   },
   {
     route: '/deals',
-    title: 'Signature Solar Coupon Code {{COUPON_CODE}} – Best Gear for Skoolies & Overland Rigs | Mobile Dwellings',
-    // Description is set in main() so the verification date stays current and
-    // the wording tracks the shared 'sitewide' framing. The previous static
-    // string still carried the category enumeration replaced everywhere else.
-    description: '',
-    keywords: 'Signature Solar coupon code, Signature Solar discount code, Signature Solar promo code, EG4 coupon code, Signature Solar deals, best inverter for skoolie, best lithium battery for bus conversion, skoolie solar panels, best mini split for skoolie, overland rig solar setup',
-    noscript: 'Signature Solar coupon code {{COUPON_CODE}}. Save on EG4 inverters, lithium batteries, solar panels, and more. Tested gear for skoolies, bus conversions, and overland rigs.',
-    // FAQPage schema and the coupon block are both baked in below, from
-    // src/data/deals-content.mjs and the SSR bundle. The runtime
-    // dangerouslySetInnerHTML injection that used to live in DealsPage.tsx was
-    // removed — keeping both would put two FAQPage entries on one URL, which
-    // Google flags as a critical error.
+    title: 'Off-Grid Gear for Skoolies, Vans & Overland Rigs | Mobile Dwellings',
+    description: 'Inverters, lithium batteries, solar panels, mini splits and more, tested in real skoolie, van and overland builds by the Mobile Dwellings team.',
+    keywords: 'skoolie gear, off-grid gear, best inverter for skoolie, best lithium battery for bus conversion, skoolie solar panels, best mini split for skoolie, overland rig solar setup, bus conversion electrical, off-grid solar kit, best charge controller for skoolie, overland rig battery, van conversion gear',
+    noscript: 'Inverters, lithium batteries, solar panels, mini splits and more, tested in real skoolie, van and overland builds by the Mobile Dwellings team.',
+    // No FAQPage schema since 2026-12-13: the page shows no FAQ, and FAQ markup
+    // has to match visible content. The coupon block is gone too; the SSR
+    // bundle renders the gear shop heading.
   },
   {
     route: '/skoolie-support',
@@ -492,24 +487,12 @@ async function main() {
   // Only the coupon block, not the whole page — the product catalog loads
   // asynchronously from DealsContext, so there's nothing to render at build
   // time. It carries no coupon code, so nothing important is missing.
-  const dealsContent = await import('../src/data/deals-content.mjs');
   const dealsPage = pages.find((p) => p.route === '/deals');
   if (!dealsPage) {
-    throw new Error('No /deals entry in pages[] — cannot bake its coupon block.');
+    throw new Error('No /deals entry in pages[] — cannot bake its header.');
   }
-  dealsPage.extraStructuredData = schemaScript(dealsContent.buildDealsFaqSchema());
   dealsPage.bodyHtml = ssr.renderDealsCouponHero();
-  dealsPage.description = content.CODE_ACTIVE
-    ? `Signature Solar coupon code ${content.COUPON_CODE}: $50 off sitewide, verified ` +
-      `${verification.lastVerified}. Plus the gear we run in real skoolie and overland builds.`
-    : `Our Signature Solar code ${content.COUPON_CODE} has expired, and we'll post a new one here. ` +
-      `Until then, the gear we run in real skoolie and overland builds.`;
-  if (!content.CODE_ACTIVE) {
-    dealsPage.title =
-      `Signature Solar Coupon Code ${content.COUPON_CODE} Expired – Best Gear for Skoolies & Overland Rigs | Mobile Dwellings`;
-  }
-  dealsPage.noscript = dealsPage.description;
-  console.log(`   🧩 Rendered deals coupon block:   ${dealsPage.bodyHtml.length.toLocaleString()} bytes`);
+  console.log(`   🧩 Rendered deals header:          ${dealsPage.bodyHtml.length.toLocaleString()} bytes`);
 
   // One prerendered page per story, generated from the shared content module
   // rather than hand-listed here — a new story in stories-content.mjs gets its
