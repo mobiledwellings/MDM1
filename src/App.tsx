@@ -1,4 +1,4 @@
-import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { HelmetProvider } from "react-helmet-async";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import { RigsProvider } from "./contexts/RigsContext";
@@ -41,10 +41,7 @@ export default function App() {
                   <Route path="/partners" element={<PartnersPage />} />
                   <Route path="/partners/:slug" element={<PartnerPage />} />
                   <Route path="/leads" element={<LeadFinderPage />} />
-                  <Route path="/signature-solar-coupon" element={<Navigate to="/deals" replace />} />
-                  <Route path="/signature-solar-black-friday" element={<Navigate to="/deals" replace />} />
                   <Route path="/wattcycle-black-friday" element={<WattCycleBlackFridayPage />} />
-                  <Route path="/signature-solar-coupon-code" element={<Navigate to="/deals" replace />} />
                 </Routes>
               </BrowserRouter>
             </DealsProvider>

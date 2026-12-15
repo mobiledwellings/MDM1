@@ -20,7 +20,7 @@
  *
  * Plain ESM, no JSX: scripts/prerender-seo.js imports this in Node.
  */
-import { SITE_URL, AUTHOR } from "./signature-solar-content.mjs";
+import { SITE_URL, AUTHOR } from "./site.mjs";
 
 export const WC_COUPON_CODE = "DWELLINGS";
 export const WC_DISCOUNT_PCT = 8;

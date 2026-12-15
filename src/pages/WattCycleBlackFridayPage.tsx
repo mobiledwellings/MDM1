@@ -9,7 +9,7 @@ import {
   wcBfDescription,
 } from "../data/wattcycle-black-friday-content.mjs";
 import { WattCycleBlackFridayMain } from "./WattCycleBlackFridayMain";
-import { useIsDarkMode, LIGHT, DARK } from "./SignatureSolarCouponMain";
+import { useIsDarkMode, LIGHT, DARK } from "./pageTheme";
 
 /**
  * Page shell for /wattcycle-black-friday: meta tags, Header, Footer.

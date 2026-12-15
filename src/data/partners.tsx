@@ -11,14 +11,7 @@
 //   3. Add the slug to scripts/generate-sitemap.js and scripts/prerender-seo.js
 //      (there's a PARTNER_SLUGS list / comment in each) so the new page gets
 //      indexed by Google.
-//
-// Signature Solar is intentionally NOT rendered by the generic template — it
-// has its own hand-built page at /signature-solar-coupon. It still appears in
-// the hub list below (with `externalPath`) so it shows up on /partners.
 // ──────────────────────────────────────────────────────────────────────────
-
-import { SIGNATURE_SOLAR_LAST_VERIFIED } from "./coupon-verification";
-import { COUPON_CODE, CODE_ACTIVE, expiredNotice } from "./signature-solar-content.mjs";
 
 export type PartnerProduct = {
   /** Product / category name shown as the card heading. */
@@ -135,56 +128,6 @@ export type Partner = {
 };
 
 const SITE = "https://mobiledwellings.media";
-
-// ──────────────────────────────────────────────────────────────────────────
-// Signature Solar — hub entry only; the real page lives at
-// /signature-solar-coupon (SignatureSolarCouponPage.tsx).
-// ──────────────────────────────────────────────────────────────────────────
-const signatureSolar: Partner = {
-  slug: "signature-solar",
-  name: "Signature Solar",
-  tagline: "EG4 inverters, lithium batteries, solar panels & off-grid power.",
-  category: "Solar & Power",
-  accent: "#ffde5a",
-  affiliateUrl: "https://signaturesolar.com/?ref=mobiledwellings",
-  ctaLabel: "Shop Signature Solar →",
-  externalPath: "/signature-solar-coupon",
-  // No coupon block while the code is expired, so /partners shows no dead code.
-  coupon: !CODE_ACTIVE ? undefined : {
-    code: COUPON_CODE,
-    discount: "$50",
-    // Ongoing offer — no expiry published. Freshness is carried by
-    // lastVerified, re-stamped every few days via `npm run verify-coupon`.
-    //
-    // Imported, not hardcoded: that script only rewrites
-    // src/data/coupon-verification.ts, so a literal here silently went stale
-    // every time the code was re-verified and left /partners contradicting the
-    // coupon page and /deals.
-    lastVerified: SIGNATURE_SOLAR_LAST_VERIFIED,
-    // The $500 floor stays out of the summary line — every competing Signature
-    // Solar code carries it unpublished, and leading with it made an identical
-    // offer read as more restricted. Disclosed in the coupon page FAQ and the
-    // /deals fine print. Matches a4901790 and 4c409f4b.
-    terms: "$50 off. Works on most products sitewide.",
-  },
-  intro: [
-    `Signature Solar supplies the EG4 inverters, lithium batteries, and solar panels we install in skoolies and overland rigs.${CODE_ACTIVE ? ` Use code ${COUPON_CODE} for $50 off.` : ""}`,
-  ],
-  about:
-    "Signature Solar is our go-to source for off-grid electrical components. We've installed their EG4 gear in multiple builds featured on the channel.",
-  products: [],
-  faqs: [],
-  seo: {
-    title: CODE_ACTIVE
-      ? `Signature Solar Coupon Code ${COUPON_CODE}`
-      : `Signature Solar Coupon Code – ${COUPON_CODE} Has Expired`,
-    description: CODE_ACTIVE
-      ? `Use coupon code ${COUPON_CODE} at Signature Solar for $50 off orders over $500.`
-      : expiredNotice(),
-    keywords: `signature solar coupon code, ${COUPON_CODE}, EG4 coupon code`,
-    ogImage: `${SITE}/og-signature-solar.jpg`,
-  },
-};
 
 // ──────────────────────────────────────────────────────────────────────────
 // onX Offroad — GPS trail, route-planning & off-road navigation app.

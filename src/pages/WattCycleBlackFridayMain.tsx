@@ -16,7 +16,7 @@ import {
   wcBfAnswer,
   wcBfFaq,
 } from "../data/wattcycle-black-friday-content.mjs";
-import { useIsDarkMode, LIGHT, DARK } from "./SignatureSolarCouponMain";
+import { useIsDarkMode, LIGHT, DARK } from "./pageTheme";
 
 // ──────────────────────────────────────────────────────────
 // Page content for /wattcycle-black-friday.
